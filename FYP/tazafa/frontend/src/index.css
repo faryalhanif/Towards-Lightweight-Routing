@@ -1,0 +1,173 @@
+/* ===== LIGHT MODE (Default) ===== */
+:root {
+  --accent: #a569bd;
+  --accent-secondary: #d9467f;
+  --color-primary: #f7dcd5;
+  --color-secondary: #e3e8ee;
+  --color-text-dark: #333;
+  --color-text-light: #555;
+  --color-accent-green: #58d68d;
+  --color-accent-purple: #a569bd;
+  --card-bg: #ffffff;
+  --border: #ddd;
+  --max-width: 1200px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Semantic tokens */
+  --bg-primary: #fafafa;
+  --bg-card: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --border-color: #e1e8ed;
+}
+
+/* ===== DARK MODE ===== */
+body.theme-darkA {
+  --bg-primary: #1a1a2e;
+  --bg-card: #16213e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --border-color: #0f3460;
+  --card-bg: #16213e;
+  --border: #0f3460;
+  --color-secondary: #1a1a2e;
+  --color-text-dark: #e0e0e0;
+  --color-text-light: #a0a0a0;
+
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.theme-darkA .card {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-darkA input,
+body.theme-darkA textarea,
+body.theme-darkA select {
+  background: #0f3460 !important;
+  color: #e0e0e0 !important;
+  border-color: #1a4a7a !important;
+}
+
+body.theme-darkA input::placeholder,
+body.theme-darkA textarea::placeholder {
+  color: #6a8aaa !important;
+}
+
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Strip all default anchor styles globally */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ===== LAYOUT ===== */
+.app-root .app-body {
+  padding-top: 64px;
+}
+
+.layout-with-sidebar {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.layout-no-sidebar .layout-main-wide {
+  padding: 30px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.layout-main,
+.layout-main-wide {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ===== GLOBAL HELPERS ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #a569bd 0%, #d9467f 100%);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(165, 105, 189, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(165, 105, 189, 0.4);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+body.theme-darkA ::-webkit-scrollbar-thumb {
+  background: #0f3460;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .layout-with-sidebar {
+    flex-direction: column;
+  }
+}

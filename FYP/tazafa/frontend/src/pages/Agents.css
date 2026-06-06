@@ -1,0 +1,255 @@
+.agents-page {
+  min-height: 100%;
+  background: var(--bg-primary, #fafafa);
+}
+
+.agents-hero {
+  background: linear-gradient(135deg, #a569bd 0%, #d9467f 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.agents-hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.agents-hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 14px;
+  color: var(--text-secondary, #7f8c8d);
+  font-weight: 500;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 2px solid var(--border-color, #e1e8ed);
+  background: var(--bg-card, white);
+  color: var(--text-primary, #2c3e50);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #a569bd;
+  color: #a569bd;
+}
+
+.filter-btn.active {
+  background: #a569bd;
+  border-color: #a569bd;
+  color: white;
+}
+
+/* Grid */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+.agent-card {
+  background: var(--bg-card, white);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid var(--border-color, #e1e8ed);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.agent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(165, 105, 189, 0.15);
+  border-color: #a569bd;
+}
+
+.agent-icon {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #a569bd;
+  background: rgba(165,105,189,0.1);
+  border: 1.5px solid rgba(165,105,189,0.25);
+  border-radius: 8px;
+  padding: 6px 12px;
+  width: fit-content;
+}
+
+.agent-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary, #2c3e50);
+  margin: 0;
+}
+
+.agent-description {
+  font-size: 15px;
+  color: var(--text-secondary, #7f8c8d);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Stats */
+.agent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: var(--bg-primary, #fafafa);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.agent-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary, #7f8c8d);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #a569bd;
+}
+
+.complexity-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.complexity-badge.simple {
+  background: #d5f5e3;
+  color: #1e8449;
+}
+
+.complexity-badge.medium {
+  background: #fef9e7;
+  color: #b7950b;
+}
+
+.complexity-badge.complex {
+  background: #fde8e8;
+  color: #c0392b;
+}
+
+/* Tags */
+.agent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: var(--bg-primary, #f0f0f0);
+  color: var(--text-secondary, #555);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border-color, #e0e0e0);
+}
+
+/* Dark mode */
+body.theme-darkA .agents-page {
+  background: #1a1a2e;
+}
+
+body.theme-darkA .agent-card {
+  background: #16213e;
+  border-color: #0f3460;
+}
+
+body.theme-darkA .agent-name {
+  color: #e0e0e0;
+}
+
+body.theme-darkA .agent-description {
+  color: #a0a0a0;
+}
+
+body.theme-darkA .agent-stats {
+  background: #0f3460;
+}
+
+body.theme-darkA .stat-label {
+  color: #a0a0a0;
+}
+
+body.theme-darkA .tag {
+  background: #0f3460;
+  color: #c0c0c0;
+  border-color: #1a4a7a;
+}
+
+body.theme-darkA .filter-btn {
+  background: #16213e;
+  border-color: #0f3460;
+  color: #c0c0c0;
+}
+
+body.theme-darkA .filter-btn.active {
+  background: #a569bd;
+  border-color: #a569bd;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .agents-hero {
+    padding: 40px 0;
+  }
+
+  .agents-hero h1 {
+    font-size: 28px;
+  }
+
+  .agents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

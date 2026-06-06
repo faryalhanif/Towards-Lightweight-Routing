@@ -1,0 +1,52 @@
+version: "3.8"
+
+# ── Local development stack ───────────────────────────────────────────────────
+# Usage:  docker compose -f docker/docker-compose.yml up --build
+#
+# Ollama runs on your laptop (not in Docker).
+# Make sure `ollama serve` is running before starting this stack.
+
+services:
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://fyp:fyp_pass@postgres:5432/fyp_db
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+      JWT_SECRET: change-this-in-production
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000"]'
+      ROUTER_EMBEDDINGS_PATH: models/rf_embeddings.pkl
+      SENTENCE_TRANSFORMER_MODEL: all-MiniLM-L6-v2
+      MODEL_GEMMA: "gemma2:2b"
+      MODEL_QWEN: "qwen1.5"
+      MODEL_QWEN_CODER: "qwen2.5-coder:3b"
+      MODEL_PHI: "phi4mini"
+      FALLBACK_MODEL: "gemma2:2b"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets container reach laptop's Ollama
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: fyp
+      POSTGRES_PASSWORD: fyp_pass
+      POSTGRES_DB: fyp_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fyp -d fyp_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
